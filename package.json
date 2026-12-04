@@ -1,7 +1,7 @@
 {
   "name": "clearledger",
   "productName": "ClearLedger",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Local-first desktop expense tracker built with Electron, React, TypeScript, and SQLite.",
   "author": "ClearLedger Contributors",
   "license": "MIT",

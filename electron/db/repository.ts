@@ -637,9 +637,15 @@ export class LedgerRepository {
   }
 
   updateSettings(partial: Partial<AppSettings>): AppSettings {
+    const previousCurrency = this.getSettings().currency;
+    const nextCurrency =
+      partial.currency !== undefined
+        ? partial.currency.trim().toUpperCase() || 'USD'
+        : undefined;
+
     const entries: Array<[string, string]> = [];
-    if (partial.currency !== undefined) {
-      entries.push(['currency', partial.currency.trim().toUpperCase() || 'USD']);
+    if (nextCurrency !== undefined) {
+      entries.push(['currency', nextCurrency]);
     }
     if (partial.theme !== undefined) {
       entries.push(['theme', partial.theme]);
@@ -666,6 +672,12 @@ export class LedgerRepository {
           }
         } finally {
           stmt.free();
+        }
+        if (nextCurrency && nextCurrency !== previousCurrency) {
+          this.conn.instance.run(
+            'UPDATE accounts SET currency = ?, updated_at = ? WHERE currency = ?',
+            [nextCurrency, new Date().toISOString(), previousCurrency],
+          );
         }
         this.conn.instance.run('COMMIT;');
         this.conn.persist();

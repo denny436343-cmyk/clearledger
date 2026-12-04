@@ -34,8 +34,9 @@ export function formatCurrency(
   options?: { signed?: boolean; compact?: boolean },
 ): string {
   const amount = cents / 100;
+  const locale = currency === 'INR' ? 'en-IN' : 'en-US';
   try {
-    const formatter = new Intl.NumberFormat('en-US', {
+    const formatter = new Intl.NumberFormat(locale, {
       style: 'currency',
       currency,
       notation: options?.compact ? 'compact' : 'standard',
@@ -68,7 +69,7 @@ export function formatBytes(bytes: number): string {
 }
 
 export function parseAmountInputToCents(raw: string): number | null {
-  const cleaned = raw.trim().replace(/[$,\s]/g, '');
+  const cleaned = raw.trim().replace(/[$,₹€£¥₩\s]/g, '');
   if (!cleaned) return null;
   const num = Number(cleaned);
   if (!Number.isFinite(num)) return null;

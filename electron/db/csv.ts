@@ -208,7 +208,7 @@ export function parseTransactionsCsv(content: string): {
 
     const rawAmount = (record[amountCol] ?? '')
       .trim()
-      .replace(/[$,€£¥\s]/g, '');
+      .replace(/[$,₹€£¥₩\s]/g, '');
     const numeric = Number(rawAmount);
     if (!Number.isFinite(numeric) || numeric === 0) {
       errors.push(`Row ${lineNo}: invalid amount "${record[amountCol] ?? ''}".`);

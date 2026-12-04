@@ -29,7 +29,25 @@ interface SettingsPageProps {
   onResetDatabase: () => Promise<void>;
 }
 
-const CURRENCIES = ['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'JPY', 'CHF', 'NZD', 'SGD'];
+const CURRENCIES: Array<{ code: string; label: string }> = [
+  { code: 'USD', label: 'USD ($) — US Dollar' },
+  { code: 'INR', label: 'INR (₹) — Indian Rupee' },
+  { code: 'EUR', label: 'EUR (€) — Euro' },
+  { code: 'GBP', label: 'GBP (£) — British Pound' },
+  { code: 'CAD', label: 'CAD ($) — Canadian Dollar' },
+  { code: 'AUD', label: 'AUD ($) — Australian Dollar' },
+  { code: 'JPY', label: 'JPY (¥) — Japanese Yen' },
+  { code: 'CHF', label: 'CHF — Swiss Franc' },
+  { code: 'SGD', label: 'SGD ($) — Singapore Dollar' },
+  { code: 'AED', label: 'AED — UAE Dirham' },
+  { code: 'NZD', label: 'NZD ($) — New Zealand Dollar' },
+  { code: 'CNY', label: 'CNY (¥) — Chinese Yuan' },
+  { code: 'HKD', label: 'HKD ($) — Hong Kong Dollar' },
+  { code: 'KRW', label: 'KRW (₩) — South Korean Won' },
+  { code: 'BRL', label: 'BRL (R$) — Brazilian Real' },
+  { code: 'MXN', label: 'MXN ($) — Mexican Peso' },
+  { code: 'ZAR', label: 'ZAR — South African Rand' },
+];
 
 export function SettingsPage({
   settings,
@@ -96,13 +114,13 @@ export function SettingsPage({
             <select
               id="settings-currency"
               className="select"
-              style={{ width: 150 }}
+              style={{ width: 220 }}
               value={settings.currency}
               onChange={(e) => void onUpdateSettings({ currency: e.target.value })}
             >
-              {CURRENCIES.map((code) => (
-                <option key={code} value={code}>
-                  {code}
+              {CURRENCIES.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.label}
                 </option>
               ))}
             </select>

@@ -180,13 +180,14 @@ describe('LedgerRepository integration', () => {
       expect(pending.every((t) => t.status === 'pending')).toBe(true);
 
       const updated = repo.updateSettings({
-        currency: 'EUR',
+        currency: 'INR',
         theme: 'dark',
         dateFormat: 'DD/MM/YYYY',
       });
-      expect(updated.currency).toBe('EUR');
+      expect(updated.currency).toBe('INR');
       expect(updated.theme).toBe('dark');
       expect(updated.dateFormat).toBe('DD/MM/YYYY');
+      expect(repo.listAccounts().every((a) => a.currency === 'INR')).toBe(true);
     } finally {
       conn.close();
     }

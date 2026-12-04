@@ -142,6 +142,9 @@ export function App() {
     try {
       const updated = await window.clearledger.updateSettings(partial);
       setSettings(updated);
+      if (partial.currency !== undefined) {
+        await refreshAll();
+      }
       pushToast('Settings updated.');
     } catch (err) {
       pushToast(
