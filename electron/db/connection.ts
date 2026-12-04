@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import initSqlJs, { type Database, type SqlJsStatic } from 'sql.js';
 import { runMigrations } from './migrations';
+import type { SqlDatabaseAdapter } from './adapter';
 
 const SQLITE_MAGIC = 'SQLite format 3\0';
 
@@ -99,7 +100,7 @@ export function writeFileAtomic(targetPath: string, data: Uint8Array): void {
   }
 }
 
-export class DatabaseConnection {
+export class DatabaseConnection implements SqlDatabaseAdapter {
   private sql: SqlJsStatic;
   private db: Database;
   public readonly dbPath: string;

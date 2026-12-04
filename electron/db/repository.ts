@@ -24,7 +24,7 @@ import type {
   UpdateTransactionInput,
   UpsertBudgetInput,
 } from '../../src/types/domain';
-import type { DatabaseConnection } from './connection';
+import type { SqlDatabaseAdapter } from './adapter';
 import { getSchemaVersion } from './migrations';
 import { parseTransactionsCsv, serializeTransactionsToCsv } from './csv';
 
@@ -61,9 +61,9 @@ export function getMonthBounds(month: string): { start: string; end: string } {
 }
 
 export class LedgerRepository {
-  private conn: DatabaseConnection;
+  private conn: SqlDatabaseAdapter;
 
-  constructor(conn: DatabaseConnection) {
+  constructor(conn: SqlDatabaseAdapter) {
     this.conn = conn;
   }
 

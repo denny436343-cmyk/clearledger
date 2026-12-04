@@ -132,6 +132,49 @@ def draw_clearledger_icon(size: int = 512) -> Image.Image:
     return img.resize((size, size), Image.Resampling.LANCZOS)
 
 
+def generate_android_icons(master: Image.Image) -> None:
+    res_dir = OUT_DIR.parent / "android" / "app" / "src" / "main" / "res"
+    if not res_dir.exists():
+        return
+
+    launcher_sizes = {
+        "mipmap-mdpi": 48,
+        "mipmap-hdpi": 72,
+        "mipmap-xhdpi": 96,
+        "mipmap-xxhdpi": 144,
+        "mipmap-xxxhdpi": 192,
+    }
+    fg_sizes = {
+        "mipmap-mdpi": 108,
+        "mipmap-hdpi": 162,
+        "mipmap-xhdpi": 216,
+        "mipmap-xxhdpi": 324,
+        "mipmap-xxxhdpi": 432,
+    }
+
+    for folder, px in launcher_sizes.items():
+        target = res_dir / folder
+        target.mkdir(parents=True, exist_ok=True)
+        resized = master.resize((px, px), Image.Resampling.LANCZOS)
+        resized.save(target / "ic_launcher.png", format="PNG")
+
+        # Circular mask for ic_launcher_round.png
+        circle_mask = Image.new("L", (px, px), 0)
+        ImageDraw.Draw(circle_mask).ellipse([0, 0, px - 1, px - 1], fill=255)
+        round_img = Image.new("RGBA", (px, px), (0, 0, 0, 0))
+        round_img.paste(resized, (0, 0), circle_mask)
+        round_img.save(target / "ic_launcher_round.png", format="PNG")
+
+        # Adaptive icon foreground with Android 66% safe zone padding
+        fg_px = fg_sizes[folder]
+        inner_px = int(fg_px * 0.68)
+        fg_img = Image.new("RGBA", (fg_px, fg_px), (0, 0, 0, 0))
+        inner = master.resize((inner_px, inner_px), Image.Resampling.LANCZOS)
+        offset = (fg_px - inner_px) // 2
+        fg_img.paste(inner, (offset, offset), inner)
+        fg_img.save(target / "ic_launcher_foreground.png", format="PNG")
+
+
 def main() -> None:
     master = draw_clearledger_icon(512)
     png_path = OUT_DIR / "icon.png"
@@ -143,7 +186,8 @@ def main() -> None:
         format="ICO",
         sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)],
     )
-    print(f"Generated {png_path} and {ico_path}")
+    generate_android_icons(master)
+    print(f"Generated {png_path}, {ico_path}, and Android mipmap icons")
 
 
 if __name__ == "__main__":

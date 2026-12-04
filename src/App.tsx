@@ -17,6 +17,7 @@ import type {
 } from './types/domain';
 import { getCurrentMonth } from './lib/format';
 import { Sidebar, type NavSection } from './components/Sidebar';
+import { MobileBottomNav, MobileTopBar } from './components/MobileNav';
 import { TransactionModal } from './components/TransactionModal';
 import { OverviewPage } from './pages/OverviewPage';
 import { LedgerPage } from './pages/LedgerPage';
@@ -355,6 +356,15 @@ export function App() {
         onToggleTheme={() => void handleToggleTheme()}
       />
 
+      <MobileTopBar
+        onAddTransaction={() => {
+          setEditingTx(null);
+          setTxModalOpen(true);
+        }}
+        resolvedTheme={resolvedTheme}
+        onToggleTheme={() => void handleToggleTheme()}
+      />
+
       <main className="main-area">
         {section === 'overview' && (
           <OverviewPage
@@ -447,6 +457,8 @@ export function App() {
           />
         )}
       </main>
+
+      <MobileBottomNav activeSection={section} onSelectSection={setSection} />
 
       <TransactionModal
         open={txModalOpen}
